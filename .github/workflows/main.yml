@@ -10,6 +10,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Clean invalid icon files
+        run: |
+          find android/app/src/main/res -name "*..png" -delete
+          find android/app/src/main/res -name "*.jpg" -delete
+
       - name: Setup Node.js 20
         uses: actions/setup-node@v4
         with:
