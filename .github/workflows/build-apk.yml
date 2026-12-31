@@ -53,7 +53,7 @@ jobs:
             --bundle-output android/app/src/main/assets/index.android.bundle \
             --assets-dest android/app/src/main/res
 
-      - name: Generate Release Keystore
+      - name: Generate Release Keystore and Configure Gradle
         run: |
           mkdir -p android/app
           if [ ! -f android/app/my-release-key.keystore ]; then
@@ -68,6 +68,8 @@ jobs:
               -validity 10000 \
               -dname "CN=BVmusic,O=Android,C=US"
           fi
+
+          sed -i 's/signingConfigs {/signingConfigs {\n        release {\n            storeFile file("my-release-key.keystore")\n            storePassword "android"\n            keyAlias "my-key-alias"\n            keyPassword "android"\n        }/g' android/app/build.gradle
 
       - name: Build Release APK
         run: |
