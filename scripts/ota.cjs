@@ -8,7 +8,7 @@ const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 
 const root = path.resolve(__dirname, '..');
-const REPO = 'Swotboysandy/groovix_release';
+const REPO = 'bittu472/bvmusic_release';
 const out = path.join(root, 'artifacts', 'ota');
 const versionCode = Number(fs.readFileSync(path.join(root, 'android/app/build.gradle'), 'utf8').match(/versionCode (\d+)/)[1]);
 const id = Math.floor(Date.now() / 1000); // always newer than the last one, and fits an Int
